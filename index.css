@@ -1,0 +1,203 @@
+/* ==========================================================================
+   1. CORE SETUP & VARIABLES
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+:root {
+    --primary: #000000;
+    --accent: #f97316; /* Cam Streetwear */
+    --white: #ffffff;
+    --gray-100: #f8f8f8;
+    --gray-200: #eeeeee;
+    --gray-800: #1a1a1a;
+    --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    --shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    background: var(--white); 
+    color: var(--primary); 
+    line-height: 1.6; 
+    overflow-x: hidden; 
+}
+
+a { text-decoration: none; color: inherit; transition: var(--transition); }
+li { list-style: none; }
+img { max-width: 100%; display: block; transition: var(--transition); }
+.container { max-width: 1440px; margin: 0 auto; padding: 0 5%; }
+.section-padding { padding: 100px 0; }
+
+/* ==========================================================================
+   2. NAVIGATION BAR (HEADER)
+   ========================================================================== */
+header {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 30px 0; transition: var(--transition);
+}
+
+/* Hiệu ứng khi cuộn chuột xuống */
+header.scrolled {
+    background: rgba(255, 255, 255, 0.9); 
+    backdrop-filter: blur(20px);
+    padding: 15px 0; 
+    border-bottom: 1px solid var(--gray-200);
+}
+
+/* Đổi màu chữ Header dựa trên trạng thái cuộn */
+header.scrolled .logo a, header.scrolled .nav-link, header.scrolled .header-icons { color: #000; }
+header:not(.scrolled) .logo a, header:not(.scrolled) .nav-link, header:not(.scrolled) .header-icons { color: #fff; }
+
+.header-container { display: flex; justify-content: space-between; align-items: center; }
+.logo a { font-size: 28px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+.logo span { color: var(--accent); }
+
+.nav-links { display: flex; gap: 40px; }
+.nav-link { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; position: relative; }
+.nav-link::after {
+    content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px;
+    background: var(--accent); transition: var(--transition);
+}
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+.header-icons { display: flex; gap: 25px; font-size: 22px; align-items: center; cursor: pointer; }
+.cart-badge {
+    background: var(--accent); color: #fff; font-size: 10px; 
+    padding: 2px 6px; border-radius: 50%; vertical-align: top; margin-left: -10px;
+}
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 25px 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* MẸO CHỐNG CHÌM 1: Tạo một lớp gradient nhẹ từ trên xuống 
+       giúp chữ trắng luôn nổi bật trên ảnh Hero sáng màu */
+    background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 100%);
+}
+
+/* Khi ở trên cùng: Chữ trắng có đổ bóng nhẹ (Text Shadow) để không bị lẫn vào mây/nền sáng */
+header .nav-link, header .logo a, header .header-icons {
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3); 
+}
+
+/* --- KHI LƯỚT XUỐNG (SCROLLED) --- */
+header.scrolled {
+    /* MẸO CHỐNG CHÌM 2: Hiệu ứng kính mờ (Glassmorphism) 
+       Vừa hiện đại vừa giúp tách biệt hoàn toàn với nội dung bên dưới */
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(15px); /* Làm mờ nội dung phía sau thanh bar */
+    -webkit-backdrop-filter: blur(15px);
+    
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); /* Đổ bóng khối */
+}
+
+/* Khi lướt xuống: Chữ chuyển sang Đen đậm để nổi trên nền trắng mờ */
+header.scrolled .nav-link, 
+header.scrolled .logo a, 
+header.scrolled .header-icons {
+    color: #000000 !important;
+    text-shadow: none; /* Bỏ đổ bóng chữ khi đã có nền sáng */
+}
+
+/* Highlight cho mục đang chọn */
+.nav-link.active, .nav-link:hover {
+    color: var(--accent) !important;
+}
+
+/* ==========================================================================
+   3. HERO SECTION (TRANG CHỦ)
+   ========================================================================== */
+.hero {
+    height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+    background: #000; overflow: hidden;
+}
+
+.hero img.hero-video {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.6; filter: grayscale(100%);
+}
+
+.hero-content { position: relative; z-index: 5; text-align: center; color: #fff; }
+.hero-title { font-size: clamp(3rem, 12vw, 8rem); font-weight: 800; line-height: 0.8; margin-bottom: 40px; }
+.hero-title span { color: transparent; -webkit-text-stroke: 1px #fff; }
+
+.btn {
+    padding: 20px 45px; font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; border: none; cursor: pointer; transition: var(--transition);
+    display: inline-block;
+}
+.btn-white { background: #fff; color: #000; }
+.btn-white:hover { background: var(--accent); color: #fff; transform: translateY(-5px); }
+
+/* ==========================================================================
+   4. PRODUCT GRID (SHOP PAGE)
+   ========================================================================== */
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 40px; }
+
+.product-card { position: relative; }
+.product-image { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--gray-100); }
+.product-image img { width: 100%; height: 100%; object-fit: cover; }
+.product-card:hover .product-image img { transform: scale(1.1); }
+
+.product-overlay {
+    position: absolute; bottom: 0; width: 100%; padding: 20px;
+    background: rgba(0,0,0,0.8); transform: translateY(101%); transition: var(--transition);
+}
+.product-card:hover .product-overlay { transform: translateY(0); }
+
+.product-info { padding: 20px 0; }
+.product-info h3 { font-size: 14px; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+.product-info .price { font-weight: 800; color: var(--gray-800); }
+
+/* ==========================================================================
+   5. PRODUCT DETAIL & CART
+   ========================================================================== */
+.detail-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 80px; }
+.size-box { display: flex; gap: 12px; margin: 20px 0; }
+.size-item {
+    width: 50px; height: 50px; border: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.size-item.selected { background: #000; color: #fff; }
+
+.cart-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; }
+.cart-item { display: flex; gap: 30px; padding: 25px 0; border-bottom: 1px solid var(--gray-200); align-items: center; }
+.cart-item img { width: 100px; height: 130px; object-fit: cover; }
+.cart-summary { background: var(--gray-100); padding: 40px; border-radius: 4px; }
+
+/* ==========================================================================
+   6. CONTACT & BLOG
+   ========================================================================== */
+.contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
+.contact-form input, .contact-form textarea {
+    width: 100%; padding: 20px; border: 1px solid var(--gray-200); font-family: inherit; margin-bottom: 15px;
+}
+
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.blog-item img { border-radius: 4px; margin-bottom: 20px; }
+
+/* ==========================================================================
+   7. FOOTER
+   ========================================================================== */
+footer { background: #000; color: #fff; padding: 100px 0 40px; margin-top: 100px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px; }
+.footer-links li { margin-bottom: 12px; opacity: 0.6; font-size: 14px; }
+.footer-links li:hover { opacity: 1; color: var(--accent); padding-left: 5px; }
+
+/* ==========================================================================
+   8. RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .detail-grid, .cart-layout, .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
+    .nav-links { display: none; } /* Có thể làm Menu Toggle nếu muốn */
+}

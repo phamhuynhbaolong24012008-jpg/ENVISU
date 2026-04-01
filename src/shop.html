@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENVISU | Premium Streetwear Archive</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../index.css">
+</head>
+<header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">ENVISU<span>.</span></a>
+            </div>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="./shop.html" class="nav-link">Shop</a></li>
+                    <li><a href="./about.html" class="nav-link">About</a></li>
+                    <li><a href="./contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="./blog.html" class="nav-link">Journal</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <i class='bx bx-search'></i>
+                <div class="cart-btn">
+                    <a href="./cart.html">
+                        <i class='bx bx-shopping-bag'></i>
+                        <span class="cart-badge">2</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <header class="scrolled"> 
+   </header>
+    </header>
+<section class="section-padding" style="background:#fff; margin-top:80px">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h1 style="font-size:48px; font-weight:800">SHOP ARCHIVE</h1>
+                <p style="opacity:0.6">Khám phá 12 thiết kế độc bản của năm 2026</p>
+            </div>
+            <select style="padding:10px; border:1px solid #ddd; font-family:inherit">
+                <option>Mới nhất</option>
+                <option>Giá từ thấp đến cao</option>
+                <option>Giá từ cao đến thấp</option>
+            </select>
+        </div>
+
+        <div class="product-grid" id="full-shop-grid">
+            </div>
+    </div>
+</section>
+
+<script>
+    const allProducts = [
+        { name: "Monogram Blazer", price: "5.200.000₫", img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500" },
+        { name: "Graphic Hoodie", price: "1.450.000₫", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500" },
+        { name: "Technical Vest", price: "2.100.000₫", img: "https://product.hstatic.net/200000863343/product/8_530de523054540cab46fc51ae32b3416.jpg" },
+        { name: "Cargo V2", price: "1.900.000₫", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500" },
+        { name: "Oversized Shirt", price: "1.200.000₫", img: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500" },
+        { name: "Biker Jacket", price: "9.500.000₫", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500" },
+        { name: "Nylon Shorts", price: "850.000₫", img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500" },
+        { name: "Silk Bomber", price: "3.800.000₫", img: "https://images.unsplash.com/photo-1544441893-675973e31985?w=500" },
+        { name: "Canvas Tote", price: "450.000₫", img: "https://images.unsplash.com/photo-1544816155-12df9643f363?w=500" },
+        { name: "Wool Beanie", price: "350.000₫", img: "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=500" },
+        { name: "Denim Jacket", price: "2.400.000₫", img: "https://cdn-images.farfetch-contents.com/24/50/80/50/24508050_54930144_600.jpg" },
+        { name: "Chelsea Boots", price: "4.800.000₫", img: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?w=500" }
+    ];
+
+    document.getElementById('full-shop-grid').innerHTML = allProducts.map(p => `
+        <div class="product-card">
+            <div class="product-image">
+                <a href="product.html"><img src="${p.img}" alt="${p.name}"></a>
+                <div class="product-overlay">
+                    <button class="add-btn">ADD TO BAG</button>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3>${p.name}</h3>
+                <p class="price">${p.price}</p>
+            </div>
+        </div>
+    `).join('');
+</script>
+<footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo"><a href="index.html">ENVISU<span>.</span></a></div>
+                <p style="margin-top:20px; opacity: 0.6;">Định hình lại phong cách đường phố bằng sự tinh tế của may mặc cao cấp.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Hỗ trợ</h4>
+                <ul class="footer-links">
+                    <li><a href="./contact.html">Liên hệ chúng tôi</a></li>
+                    <li><a href="#">Chính sách đổi trả</a></li>
+                    <li><a href="#">Hướng dẫn chọn size</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Khám phá</h4>
+                <ul class="footer-links">
+                    <li><a href="./shop.html">Cửa hàng</a></li>
+                    <li><a href="./blog.html">Journal</a></li>
+                    <li><a href="./about.html">Về Envisu</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <div style="margin-top:20px">
+                    <input type="email" placeholder="Email của bạn..." style="width:100%; padding:15px; background:#1a1a1a; border:none; color:#fff; margin-bottom:10px;">
+                    <button class="btn btn-white" style="width:100%; padding:10px;">Đăng ký</button>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 50px; opacity: 0.3; font-size: 12px;">
+            &copy; 2026 ENVISU STUDIO. ALL RIGHTS RESERVED.
+        </div>
+    </footer>

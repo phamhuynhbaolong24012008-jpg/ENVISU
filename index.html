@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENVISU | Premium Streetwear Archive</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">ENVISU<span>.</span></a>
+            </div>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="src/shop.html" class="nav-link">Shop</a></li>
+                    <li><a href="src/about.html" class="nav-link">About</a></li>
+                    <li><a href="src/contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="src/blog.html" class="nav-link">Journal</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <i class='bx bx-search'></i>
+                <div class="cart-btn">
+                    <a href="./src/cart.html">
+                        <i class='bx bx-shopping-bag'></i>
+                        <span class="cart-badge">2</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=1974" class="hero-video" alt="Main Collection">
+        <div class="hero-content">
+            <span class="hero-subtitle">Envisu Autumn Winter 2026</span>
+            <h1 class="hero-title">STREET<span>CULTURE</span></h1>
+            <div class="hero-btns">
+                <a href="src/shop.html" class="btn btn-white">Shop Collection</a>
+                <a href="src/about.html" class="btn btn-outline">Our Story</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Drops</h2>
+                <a href="src/shop.html" style="font-weight: 700; border-bottom: 1px solid #000;">View All Items &rarr;</a>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <a href="src/product.html">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600" alt="Wool Blazer">
+                        </a>
+                        <div class="product-overlay">
+                            <button class="add-btn" onclick="location.href='cart.html'">QUICK ADD</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Premium Wool Blazer</h3>
+                        <p class="price">4.500.000₫</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <a href="src/product.html">
+                            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600" alt="Graphic Hoodie">
+                        </a>
+                        <div class="product-overlay">
+                            <button class="add-btn" onclick="location.href='cart.html'">QUICK ADD</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Archive Graphic Hoodie</h3>
+                        <p class="price">1.250.000₫</p>
+                    </div>
+                </div>
+
+                </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo"><a href="index.html">ENVISU<span>.</span></a></div>
+                <p style="margin-top:20px; opacity: 0.6;">Định hình lại phong cách đường phố bằng sự tinh tế của may mặc cao cấp.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Hỗ trợ</h4>
+                <ul class="footer-links">
+                    <li><a href="src/contact.html">Liên hệ chúng tôi</a></li>
+                    <li><a href="#">Chính sách đổi trả</a></li>
+                    <li><a href="#">Hướng dẫn chọn size</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Khám phá</h4>
+                <ul class="footer-links">
+                    <li><a href="src/shop.html">Cửa hàng</a></li>
+                    <li><a href="src/blog.html">Journal</a></li>
+                    <li><a href="src/about.html">Về Envisu</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <div style="margin-top:20px">
+                    <input type="email" placeholder="Email của bạn..." style="width:100%; padding:15px; background:#1a1a1a; border:none; color:#fff; margin-bottom:10px;">
+                    <button class="btn btn-white" style="width:100%; padding:10px;">Đăng ký</button>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 50px; opacity: 0.3; font-size: 12px;">
+            &copy; 2026 ENVISU STUDIO. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 80) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>
+

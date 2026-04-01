@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENVISU | Premium Streetwear Archive</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../index.css">
+</head>
+<header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">ENVISU<span>.</span></a>
+            </div>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="./shop.html" class="nav-link">Shop</a></li>
+                    <li><a href="./about.html" class="nav-link">About</a></li>
+                    <li><a href="./contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="./blog.html" class="nav-link">Journal</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <i class='bx bx-search'></i>
+                <div class="cart-btn">
+                    <a href="./cart.html">
+                        <i class='bx bx-shopping-bag'></i>
+                        <span class="cart-badge">2</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+<section class="blog-page section-padding" style="padding-top: 150px;">
+    <div class="container">
+        <div class="section-header">
+            <h1>THE JOURNAL<span>.</span></h1>
+            <p>Xu hướng, văn hóa và phong cách sống.</p>
+        </div>
+
+        <div class="blog-grid" id="blog-content">
+            </div>
+    </div>
+</section>
+
+<script>
+    const articles = [
+        { title: "Cách phối đồ với Oversized Blazer", date: "MAR 25, 2026", img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600" },
+        { title: "Xu hướng Sneaker năm 2026", date: "MAR 12, 2026", img: "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600" },
+        { title: "Phía sau hậu trường BST 'Street Culture'", date: "FEB 28, 2026", img: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=600" },
+        { title: "Chất liệu len Ý: Tại sao nó đắt giá?", date: "FEB 15, 2026", img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600" },
+        { title: "Top 5 Flagship Store đẹp nhất Sài Gòn", date: "JAN 30, 2026", img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600" },
+        { title: "Sự trỗi dậy của phong cách Techwear", date: "JAN 10, 2026", img: "https://images.unsplash.com/photo-1614612144521-171319992005?w=600" }
+    ];
+
+    document.getElementById('blog-content').innerHTML = articles.map(art => `
+        <article class="blog-item" style="cursor: pointer;">
+            <div style="overflow: hidden; margin-bottom: 20px;">
+                <img src="${art.img}" alt="" style="width:100%; transition: 0.5s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <span style="font-size: 12px; color: var(--accent); font-weight: 700;">${art.date}</span>
+            <h3 style="margin: 10px 0; font-size: 20px; font-weight: 800;">${art.title}</h3>
+            <a href="#" style="font-size: 12px; font-weight: 700; border-bottom: 1px solid #000;">READ MORE</a>
+        </article>
+    `).join('');
+</script>
+<footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo"><a href="index.html">ENVISU<span>.</span></a></div>
+                <p style="margin-top:20px; opacity: 0.6;">Định hình lại phong cách đường phố bằng sự tinh tế của may mặc cao cấp.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Hỗ trợ</h4>
+                <ul class="footer-links">
+                    <li><a href="./contact.html">Liên hệ chúng tôi</a></li>
+                    <li><a href="#">Chính sách đổi trả</a></li>
+                    <li><a href="#">Hướng dẫn chọn size</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Khám phá</h4>
+                <ul class="footer-links">
+                   <li><a href="./shop.html">Cửa hàng</a></li>
+                    <li><a href="./blog.html">Journal</a></li>
+                    <li><a href="./about.html">Về Envisu</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <div style="margin-top:20px">
+                    <input type="email" placeholder="Email của bạn..." style="width:100%; padding:15px; background:#1a1a1a; border:none; color:#fff; margin-bottom:10px;">
+                    <button class="btn btn-white" style="width:100%; padding:10px;">Đăng ký</button>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 50px; opacity: 0.3; font-size: 12px;">
+            &copy; 2026 ENVISU STUDIO. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
